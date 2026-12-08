@@ -10,10 +10,9 @@
 <meta property="og:description" content="PhD scholar, Aligarh Muslim University. Protein misfolding, amyloid aggregation and computational drug discovery.">
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#0F1B33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1B33'/%3E%3Cg stroke='%23C62F2A' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M18 20h28M18 32h28M18 44h28'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="claude:search" content="Personal research portfolio of a PhD scholar in biotechnology who studies protein misfolding and amyloid aggregation. The opening screen is an interactive aggregation assay: monomers dock into a rotating twisted amyloid fibril while a thioflavin-T curve climbs, and visitors can add an inhibitor that caps the fibril ends.">
+<meta name="claude:search" content="Personal research portfolio of a PhD scholar in biotechnology who studies protein misfolding and amyloid aggregation. The opening screen is a small game: a twisted amyloid fibril grows from monomers and visitors cap its ends with inhibitor molecules for 30 seconds while a thioflavin-T curve records fibril mass.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@600&text=%D8%A7%D8%B1%D8%AF%D9%88%20%D8%B4%D8%A7%D8%B9%D8%B1%DB%8C&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Literata:opsz,wght@7..72,300..800&display=swap" rel="stylesheet">
 <style>
 /* Plan: pale blue-grey page, ink navy type, Congo red (the amyloid stain) as the only accent.
@@ -66,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 #hero .lede{max-width:34em;font-size:clamp(18px,2.2vw,22px);line-height:1.5;text-shadow:0 0 14px var(--paper),0 0 6px var(--paper)}
 #hero .lab{font:500 15px/1.4 var(--display);color:var(--soft);text-shadow:0 0 10px var(--paper);margin-top:12px}
 @media (max-width:560px){#hero nav>span{display:none}#hero nav{justify-content:flex-start}#hero nav ul{gap:8px 20px}}
-.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l o b" "c c c" "n n n";gap:10px 20px;align-items:center;padding:16px 20px;background:var(--glass,rgba(243,245,248,.9));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--rule);border-radius:6px;max-width:760px}.ctl .lbl{grid-area:l;font:600 15px/1.2 var(--display)}.ctl output{grid-area:o;color:var(--soft)}.btns{grid-area:b;display:flex;gap:8px}.btns button{font:600 14px/1 var(--display);padding:10px 14px;border-radius:999px;border:1.5px solid var(--congo);background:var(--congo);color:var(--on-congo,#fff);cursor:pointer}.btns button.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}.btns button:disabled{opacity:.45;cursor:default}.btns button:not(:disabled):hover{filter:brightness(1.08)}.ctl p{grid-area:n}.ctl{min-width:0}@media (max-width:620px){#tht text{display:none}.ctl{grid-template-columns:1fr;grid-template-areas:"l" "o" "b" "c" "n"}}#tht{grid-area:c;width:100%;height:96px;overflow:visible}#tht text{font:500 11px var(--display);fill:var(--soft)}#tht .st{font-weight:600;fill:var(--ink)}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l o b" "c c c" "n n n";gap:10px 20px;align-items:center;padding:16px 20px;background:var(--glass,rgba(243,245,248,.9));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--rule);border-radius:6px;max-width:760px}.ctl .lbl{grid-area:l;font:600 15px/1.2 var(--display)}.ctl output{grid-area:o;color:var(--soft)}.btns{grid-area:b;display:flex;gap:8px;flex-wrap:wrap}.btns [hidden]{display:none}.btns button{font:600 14px/1 var(--display);padding:10px 14px;border-radius:999px;border:1.5px solid var(--congo);background:var(--congo);color:var(--on-congo,#fff);cursor:pointer}.btns button.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}.btns button:disabled{opacity:.45;cursor:default}.btns button:not(:disabled):hover{filter:brightness(1.08)}.ctl p{grid-area:n}.ctl{min-width:0}@media (max-width:620px){#tht text{display:none}.ctl{grid-template-columns:1fr;grid-template-areas:"l" "o" "b" "c" "n"}}#tht{grid-area:c;width:100%;height:96px;overflow:visible}#tht text{font:500 11px var(--display);fill:var(--soft)}#hero.playing #fibrils{cursor:crosshair}#hero.playing{cursor:crosshair}#tht .st{font-weight:600;fill:var(--ink)}
 .ctl label{font:600 15px/1.2 var(--display)}
 .ctl input[type=range]{flex:1 1 220px;min-width:160px;accent-color:var(--congo);height:28px}
 .ctl output{font:500 15px/1.2 var(--display);min-width:150px;font-variant-numeric:tabular-nums}
@@ -89,11 +88,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <p class="lab">PhD scholar, Protein Structure and Function Lab, Aligarh Muslim University</p>
   </div>
   <div class="ctl">
-    <span class="lbl">Aggregation assay</span>
-    <output id="aggout" aria-live="polite">Lag phase: free monomers</output>
-    <div class="btns"><button type="button" id="inh">Add inhibitor</button><button type="button" id="rst" class="ghost">Restart</button></div>
-    <svg id="tht" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8V76H596" fill="none" stroke="currentColor" stroke-opacity=".35"/><path id="thtAll" fill="none" stroke="var(--rule)" stroke-width="2" stroke-dasharray="4 5"/><path id="thtNow" fill="none" stroke="var(--congo)" stroke-width="3" stroke-linecap="round"/><circle id="thtDot" r="6" fill="var(--congo)" stroke="var(--paper)" stroke-width="2"/><text x="0" y="14" transform="rotate(-90 12 40)">ThT</text><text class="sg" x="60" y="92">lag</text><text class="sg" x="250" y="92">growth</text><text class="sg" x="500" y="92">plateau</text></svg>
-    <p id="aggnote">Free monomers nucleate, then stack into a twisted cross-β fibril while the thioflavin-T signal climbs. Add an inhibitor at any point: it caps the growing ends and the curve flattens, the way the molecules in my papers do.</p>
+    <span class="lbl">Inhibitor challenge</span>
+    <output id="aggout" aria-live="polite">Can you stop a fibril from growing?</output>
+    <div class="btns"><button type="button" id="play">Play</button><button type="button" id="capL" class="ghost" hidden>Cap left end</button><button type="button" id="capR" class="ghost" hidden>Cap right end</button></div>
+    <svg id="tht" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8V76H596" fill="none" stroke="currentColor" stroke-opacity=".35"/><path id="thtRef" fill="none" stroke="var(--rule)" stroke-width="2" stroke-dasharray="4 5"/><path id="thtNow" fill="none" stroke="var(--congo)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle id="thtDot" r="6" fill="var(--congo)" stroke="var(--paper)" stroke-width="2" cx="30" cy="76"/><text x="0" y="14" transform="rotate(-90 12 40)">ThT</text><text x="30" y="92">0 s</text><text x="300" y="92">15 s</text><text x="560" y="92">30 s</text></svg>
+    <p id="aggnote">Monomers dock onto the fibril's two glowing ends. Tap an end (or press ← and →) to bind an inhibitor and block it. Inhibitors fall off after a few seconds, faster as the assay runs, so keep capping. You have 30 seconds; the lower the final fibril mass, the better. The dashed line is the untreated control.</p>
   </div>
 </div>
 </header>
@@ -132,34 +131,33 @@ main>section{border-bottom:1px solid var(--rule)}
 <style>
 .netw{margin:56px 0 0;max-width:780px;border-top:2px solid var(--ink);padding-top:14px}
 .netw h3{font:700 18px/1.2 var(--display);margin-bottom:4px}
-.netw>p{font-size:15px;color:var(--soft);margin-bottom:12px}
-#net{width:100%;height:auto;overflow:visible;display:block}
-#net text{font:500 15px var(--display);fill:var(--ink)}
-#net .hd{font-size:12px;font-weight:600;fill:var(--soft);letter-spacing:.02em}
-#net circle{fill:var(--paper);stroke:var(--strand);stroke-width:2.5;transition:fill .2s,stroke .2s}
-#net .ln{fill:none;stroke:var(--strand);stroke-width:2.5;stroke-dasharray:7 5;transition:stroke .2s,stroke-width .2s;animation:flow 1.6s linear infinite paused}
-#net .hit{fill:none;stroke:transparent;stroke-width:16}
-#net.act .ln,#net.act text{opacity:.3}
-#net.act .e.on .ln{opacity:1;stroke:var(--congo);stroke-width:3.5;animation-play-state:running}
-#net.act .nd.on text{opacity:1;font-weight:700}
-#net .nd.on circle{fill:var(--congo);stroke:var(--congo)}
-#net a:focus{outline:none}#net a:focus-visible .ln{stroke:var(--congo);stroke-width:4}
-@media (max-width:620px){#net text{font-size:19px}#net .hd{font-size:15px}}@keyframes flow{to{stroke-dashoffset:-24}}
-#cap{margin-top:14px;min-height:3.2em;padding:12px 16px;border-left:3px solid var(--congo);background:var(--card);font-size:15.5px;line-height:1.5}
-#cap b{font:600 15.5px/1.5 var(--display)}#cap i{color:var(--soft)}
+.netw>p{font-size:15px;color:var(--soft);margin-bottom:18px}
+.imap{list-style:none;margin:0;padding:0}
+.grp{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:0 0;border-top:1px solid var(--rule)}
+.grp:last-child{border-bottom:1px solid var(--rule)}
+.pn{font:600 15.5px/1.3 var(--display);text-align:right;padding-right:14px;position:relative;transition:color .2s}
+.pn::after{content:"";position:absolute;right:-6px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:var(--paper);border:2.5px solid var(--strand);z-index:1;transition:all .2s}
+.lk{display:flex;flex-direction:column;border-left:2px solid var(--rule);margin-left:0}
+.grp:not(.two) .lk{border-left-color:transparent}
+.pr{display:grid;grid-template-columns:56px 130px minmax(0,1fr);align-items:center;gap:0 12px;padding:12px 10px 12px 0;text-decoration:none;color:var(--ink);transition:background .2s}
+.wire{height:3px;background:repeating-linear-gradient(90deg,var(--strand) 0 7px,transparent 7px 12px);background-size:24px 3px;opacity:.6;position:relative}
+.wire::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2.5px solid var(--strand)}
+.pr b{font:600 15.5px/1.3 var(--display)}
+.pp{font-size:14.5px;line-height:1.4;color:var(--soft)}
+.pp i{display:block;font-size:13px;font-style:normal;font-family:var(--display);margin-top:2px}
+.pr:hover,.pr:focus-visible{background:var(--card);outline:none}
+.pr:hover .wire,.pr:focus-visible .wire,.grp:hover .wire{opacity:1;background-image:repeating-linear-gradient(90deg,var(--congo) 0 7px,transparent 7px 12px);animation:flow .9s linear infinite}
+.pr:hover .wire::after,.pr:focus-visible .wire::after,.grp:hover .wire::after,.grp:hover .pn::after{background:var(--congo);border-color:var(--congo)}
+.grp:hover .pn{color:var(--congo)}
+.pr:hover b,.pr:focus-visible b{color:var(--congo)}
+.pr:focus-visible{box-shadow:inset 0 0 0 2px var(--congo)}
+@keyframes flow{to{background-position:24px 0}}
+@media (max-width:620px){.grp{grid-template-columns:1fr}.pn{text-align:left;padding:12px 0 2px}.pn::after{display:none}.lk{border-left:0}.pr{grid-template-columns:28px minmax(0,1fr);padding:6px 0}.pr .pp{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.wire{animation:none!important}}
 </style>
 <h3>Interaction map</h3>
-<p>Every protein I have probed, linked to the molecule tested against it. Hover or tab through a line to see the paper; select it to open.</p>
-<svg id="net" viewBox="0 0 560 316" role="group" aria-label="Protein and compound pairs I have studied. Each line links to the paper."><text class="hd" x="200" y="12" text-anchor="end">Protein</text><text class="hd" x="360" y="12">Compound</text><a class="e" href="https://doi.org/10.1021/acs.jpcb.3c02613" data-p="0" data-c="0" data-t="Furosemide derails human lysozyme fibrillation by interacting with aggregation hot spots" data-v="J Phys Chem B, 2024" aria-label="Human lysozyme and Furosemide: Furosemide derails human lysozyme fibrillation by interacting with aggregation hot spots. J Phys Chem B, 2024"><path class="hit" d="M212 61.0C280.0 61.0 280.0 40.0 348 40.0"/><path class="ln" d="M212 61.0C280.0 61.0 280.0 40.0 348 40.0"/></a><a class="e" href="https://doi.org/10.1016/j.abb.2025.110392" data-p="0" data-c="1" data-t="Hippuric acid, a uremic toxin, binds to aggregation prone region of human lysozyme" data-v="Arch Biochem Biophys, 2025" aria-label="Human lysozyme and Hippuric acid: Hippuric acid, a uremic toxin, binds to aggregation prone region of human lysozyme. Arch Biochem Biophys, 2025"><path class="hit" d="M212 61.0C280.0 61.0 280.0 82.0 348 82.0"/><path class="ln" d="M212 61.0C280.0 61.0 280.0 82.0 348 82.0"/></a><a class="e" href="https://doi.org/10.1002/prot.26682" data-p="1" data-c="2" data-t="Plumbagin-based inhibition of hIAPP revealed by Markov state models and experiments" data-v="Proteins, 2024" aria-label="hIAPP and Plumbagin: Plumbagin-based inhibition of hIAPP revealed by Markov state models and experiments. Proteins, 2024"><path class="hit" d="M212 124.0C280.0 124.0 280.0 124.0 348 124.0"/><path class="ln" d="M212 124.0C280.0 124.0 280.0 124.0 348 124.0"/></a><a class="e" href="https://doi.org/10.1038/s41598-025-21991-7" data-p="2" data-c="3" data-t="Baicalein inhibits amyloid-β42 aggregation by disrupting the Asp23–Lys28 salt bridge" data-v="Scientific Reports, 2025" aria-label="Amyloid-β42 and Baicalein: Baicalein inhibits amyloid-β42 aggregation by disrupting the Asp23–Lys28 salt bridge. Scientific Reports, 2025"><path class="hit" d="M212 166.0C280.0 166.0 280.0 166.0 348 166.0"/><path class="ln" d="M212 166.0C280.0 166.0 280.0 166.0 348 166.0"/></a><a class="e" href="https://doi.org/10.1142/s2737416525500395" data-p="3" data-c="4" data-t="Levofloxacin-induced insulin aggregation: biophysical and computational insights" data-v="J Comput Biophys Chem, 2025" aria-label="Insulin and Levofloxacin: Levofloxacin-induced insulin aggregation: biophysical and computational insights. J Comput Biophys Chem, 2025"><path class="hit" d="M212 208.0C280.0 208.0 280.0 208.0 348 208.0"/><path class="ln" d="M212 208.0C280.0 208.0 280.0 208.0 348 208.0"/></a><a class="e" href="https://doi.org/10.1016/j.molliq.2024.124198" data-p="4" data-c="5" data-t="Molecular interaction between dietary flavone luteolin and α-2-macroglobulin" data-v="J Mol Liquids, 2024" aria-label="α-2-Macroglobulin and Luteolin: Molecular interaction between dietary flavone luteolin and α-2-macroglobulin. J Mol Liquids, 2024"><path class="hit" d="M212 250.0C280.0 250.0 280.0 250.0 348 250.0"/><path class="ln" d="M212 250.0C280.0 250.0 280.0 250.0 348 250.0"/></a><a class="e" href="https://doi.org/10.1080/07391102.2024.2435641" data-p="5" data-c="6" data-t="Small molecule inhibits BACE1 activity by a dual mechanism" data-v="J Biomol Struct Dyn, 2024" aria-label="BACE1 and Small molecule: Small molecule inhibits BACE1 activity by a dual mechanism. J Biomol Struct Dyn, 2024"><path class="hit" d="M212 292.0C280.0 292.0 280.0 292.0 348 292.0"/><path class="ln" d="M212 292.0C280.0 292.0 280.0 292.0 348 292.0"/></a><g class="nd p" data-p="0"><circle cx="206" cy="61.0" r="5"/><text x="194" y="66.0" text-anchor="end">Human lysozyme</text></g><g class="nd p" data-p="1"><circle cx="206" cy="124.0" r="5"/><text x="194" y="129.0" text-anchor="end">hIAPP</text></g><g class="nd p" data-p="2"><circle cx="206" cy="166.0" r="5"/><text x="194" y="171.0" text-anchor="end">Amyloid-β42</text></g><g class="nd p" data-p="3"><circle cx="206" cy="208.0" r="5"/><text x="194" y="213.0" text-anchor="end">Insulin</text></g><g class="nd p" data-p="4"><circle cx="206" cy="250.0" r="5"/><text x="194" y="255.0" text-anchor="end">α-2-Macroglobulin</text></g><g class="nd p" data-p="5"><circle cx="206" cy="292.0" r="5"/><text x="194" y="297.0" text-anchor="end">BACE1</text></g><g class="nd c" data-c="0"><circle cx="354" cy="40.0" r="5"/><text x="366" y="45.0">Furosemide</text></g><g class="nd c" data-c="1"><circle cx="354" cy="82.0" r="5"/><text x="366" y="87.0">Hippuric acid</text></g><g class="nd c" data-c="2"><circle cx="354" cy="124.0" r="5"/><text x="366" y="129.0">Plumbagin</text></g><g class="nd c" data-c="3"><circle cx="354" cy="166.0" r="5"/><text x="366" y="171.0">Baicalein</text></g><g class="nd c" data-c="4"><circle cx="354" cy="208.0" r="5"/><text x="366" y="213.0">Levofloxacin</text></g><g class="nd c" data-c="5"><circle cx="354" cy="250.0" r="5"/><text x="366" y="255.0">Luteolin</text></g><g class="nd c" data-c="6"><circle cx="354" cy="292.0" r="5"/><text x="366" y="297.0">Small molecule</text></g></svg>
-<figcaption id="cap" aria-live="polite">Seven pairs, six proteins, seven molecules.</figcaption>
-<script>
-(function(){var net=document.getElementById('net'),cap=document.getElementById('cap'),d0=cap.innerHTML,es=net.querySelectorAll('.e'),nds=net.querySelectorAll('.nd');
-function show(f){var any=false;es.forEach(function(e){var on=!!f(e);e.classList.toggle('on',on);if(on)any=true});
-nds.forEach(function(n){var on=[].some.call(es,function(e){return e.classList.contains('on')&&((n.dataset.p&&n.dataset.p===e.dataset.p)||(n.dataset.c&&n.dataset.c===e.dataset.c))});n.classList.toggle('on',on)});net.classList.toggle('act',any)}
-function cl(){show(function(){return false});cap.innerHTML=d0}
-es.forEach(function(e){function h(){show(function(x){return x===e});cap.innerHTML='<b>'+e.dataset.t+'</b> <i>'+e.dataset.v+'</i>'}e.addEventListener('mouseenter',h);e.addEventListener('focus',h);e.addEventListener('mouseleave',cl);e.addEventListener('blur',cl)});
-nds.forEach(function(n){n.addEventListener('mouseenter',function(){show(function(e){return (n.dataset.p&&n.dataset.p===e.dataset.p)||(n.dataset.c&&n.dataset.c===e.dataset.c)});var k=net.querySelectorAll('.e.on').length;cap.textContent=n.textContent+': '+k+(k>1?' papers':' paper')});n.addEventListener('mouseleave',cl)});})();
-</script>
+<p>Each protein I have studied, wired to the molecule tested against it. Select a pair to open the paper.</p>
+<ul class="imap"><li class="grp two"><span class="pn">Human lysozyme</span><div class="lk"><a class="pr" href="https://doi.org/10.1021/acs.jpcb.3c02613"><span class="wire" aria-hidden="true"></span><b>Furosemide</b><span class="pp">Furosemide derails human lysozyme fibrillation<i>J Phys Chem B · 2024</i></span></a><a class="pr" href="https://doi.org/10.1016/j.abb.2025.110392"><span class="wire" aria-hidden="true"></span><b>Hippuric acid</b><span class="pp">Uremic toxin binds the aggregation-prone region<i>Arch Biochem Biophys · 2025</i></span></a></div></li><li class="grp"><span class="pn">hIAPP</span><div class="lk"><a class="pr" href="https://doi.org/10.1002/prot.26682"><span class="wire" aria-hidden="true"></span><b>Plumbagin</b><span class="pp">Inhibition mapped with Markov state models<i>Proteins · 2024</i></span></a></div></li><li class="grp"><span class="pn">Amyloid-β42</span><div class="lk"><a class="pr" href="https://doi.org/10.1038/s41598-025-21991-7"><span class="wire" aria-hidden="true"></span><b>Baicalein</b><span class="pp">Breaks the Asp23–Lys28 salt bridge<i>Scientific Reports · 2025</i></span></a></div></li><li class="grp"><span class="pn">Insulin</span><div class="lk"><a class="pr" href="https://doi.org/10.1142/s2737416525500395"><span class="wire" aria-hidden="true"></span><b>Levofloxacin</b><span class="pp">Antibiotic-induced insulin aggregation<i>J Comput Biophys Chem · 2025</i></span></a></div></li><li class="grp"><span class="pn">α-2-Macroglobulin</span><div class="lk"><a class="pr" href="https://doi.org/10.1016/j.molliq.2024.124198"><span class="wire" aria-hidden="true"></span><b>Luteolin</b><span class="pp">Binding of a dietary flavone<i>J Mol Liquids · 2024</i></span></a></div></li><li class="grp"><span class="pn">BACE1</span><div class="lk"><a class="pr" href="https://doi.org/10.1080/07391102.2024.2435641"><span class="wire" aria-hidden="true"></span><b>Small molecule</b><span class="pp">Dual-mechanism enzyme inhibition<i>J Biomol Struct Dyn · 2024</i></span></a></div></li></ul>
 </figure>
     <div class="facts">
       <section><h3>Methods</h3><ul><li>Molecular dynamics</li><li>Markov state models</li><li>Biophysical assays</li></ul></section>
@@ -301,11 +299,11 @@ nds.forEach(function(n){n.addEventListener('mouseenter',function(){show(function
 
 <section id="outside">
 <style>
-#outside p{font-size:19px;line-height:1.7;max-width:34em}#outside .ur{display:block;font:600 clamp(48px,8vw,96px)/1.9 "Noto Nastaliq Urdu",serif;color:var(--congo);margin:-8px 0 8px;direction:rtl;text-align:left}
+#outside p{font-size:19px;line-height:1.7;max-width:34em}
 </style>
 <div class="wrap grid sec">
   <h2>Outside the lab</h2>
-  <div><span class="ur" lang="ur">اردو شاعری</span><p>Beyond the lab I am passionate about digital illustration, music and Urdu poetry. I also have a keen interest in philosophy, which shapes how I think about life and research.</p></div>
+  <div><p>Beyond the lab I am passionate about digital illustration, music and Urdu poetry, and I like video games. I also have a keen interest in philosophy, which shapes how I think about life and research.</p></div>
 </div>
 </section>
 
@@ -348,75 +346,81 @@ nds.forEach(function(n){n.addEventListener('mouseenter',function(){show(function
 
 <script>
 (function(){
-  var X0=30,X1=596,Y0=76,Y1=12,all=document.getElementById('thtAll'),now=document.getElementById('thtNow'),dot=document.getElementById('thtDot');
-  function F(t){var a=1/(1+Math.exp(-(t-.45)/.07)),z=1/(1+Math.exp(.45/.07));return Math.max(0,(a-z)/(1-z))}
-  window.__F=F;
-  function path(u,ti){var d='';for(var i=0;i<=80;i++){var t=u*i/80;d+=(i?'L':'M')+(X0+(X1-X0)*t).toFixed(1)+' '+(Y0+(Y1-Y0)*F(Math.min(t,ti))).toFixed(1)}return d}
-  all.setAttribute('d',path(1,2));
-  window.__tht=function(t,ti){t=Math.max(.001,Math.min(1,t));now.setAttribute('d',path(t,ti));dot.setAttribute('cx',X0+(X1-X0)*t);dot.setAttribute('cy',Y0+(Y1-Y0)*F(Math.min(t,ti)))};
-})();
-</script>
-<script>
-(function(){
   var hero=document.getElementById('hero'),cv=document.getElementById('fibrils'),ctx=cv.getContext('2d');
-  var out=document.getElementById('aggout'),bInh=document.getElementById('inh'),bRst=document.getElementById('rst');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,F=window.__F;
-  var W,H,dpr,small,cx,cy0,TH,SP,LMAX,R0,R1,FOC=700;
-  var pool=[],layers=[],fly=[],caps=[],t=0,ti=2,last=performance.now(),rot=0,yaw=0,yawT=0,visible=true,stageTxt='',C={};
-  var DUR=15000;
-  function hex(h){h=h.trim().replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+  var out=document.getElementById('aggout'),bPlay=document.getElementById('play'),bL=document.getElementById('capL'),bR=document.getElementById('capR');
+  var gRef=document.getElementById('thtRef'),gNow=document.getElementById('thtNow'),gDot=document.getElementById('thtDot');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,GAME=30;
+  var W,H,dpr,small,cx,cy0,TH,SP,LMAX,R0,R1,FOC=700,C={};
+  var mode='demo',pool=[],layers=[],fly=[],gone=[],n={'1':0,'-1':0},acc={'1':0,'-1':0},cap={'1':null,'-1':null},T=0,used=0,trace=[],last=performance.now(),rot=0,yaw=0,yawT=0,visible=true,lastTxt='';
+  var X0=30,X1=596,Y0=76,Y1=12;
+  function hex(h){h=h.trim().replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');var v=parseInt(h,16);return[v>>16&255,v>>8&255,v&255]}
   function theme(){var cs=getComputedStyle(document.documentElement);C.c=hex(cs.getPropertyValue('--congo'));C.s=hex(cs.getPropertyValue('--strand'));C.p=hex(cs.getPropertyValue('--paper'))}
-  function rgba(c,a){return'rgba('+c[0]+','+c[1]+','+c[2]+','+a.toFixed(3)+')'}
+  function rgba(c,a){return'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.max(0,a).toFixed(3)+')'}
   function mix(a,b,k){return[a[0]+(b[0]-a[0])*k|0,a[1]+(b[1]-a[1])*k|0,a[2]+(b[2]-a[2])*k|0]}
   function size(){W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     small=W<760;cx=small?W*.5:W*.8;cy0=small?H*.3:H*.36;TH=small?-.32:-.42;SP=small?7.5:10;R0=4;R1=small?20:30;
-    var len=small?W*.95:Math.min(W*.4,560);LMAX=Math.floor(len/SP/2)*2}
-  function newMono(){return{x:Math.random()*W,y:Math.random()*H,a:Math.random()*TAU,ph:Math.random()*TAU,f:.5+Math.random(),amp:12+Math.random()*30,sp:(Math.random()-.5)*.8,l:6+Math.random()*4}}
-  function reset(){t=0;ti=2;layers=[];fly=[];caps=[];pool=[];var n=small?110:190;for(var i=0;i<n;i++)pool.push(newMono());bInh.disabled=false;stageTxt='';if(reduce){t=1;grow(true)}}
-  function order(i){return i===0?0:(i%2?(i+1)/2:-i/2)}
-  // project local fibril point (x along axis, y,z) to screen
-  function P(x,y,z){var cy=Math.cos(yaw),sy=Math.sin(yaw),X=x*cy+z*sy,Z=-x*sy+z*cy,s=FOC/(FOC+Z),u=X*s,v=y*s,ct=Math.cos(TH),st=Math.sin(TH);return{x:cx+u*ct-v*st,y:cy0+u*st+v*ct,z:Z,s:s}}
-  function seg(k,p,th){var x=order(k)*SP,a=x*.045+rot+p*Math.PI,c=Math.cos(a),s=Math.sin(a);var A=P(x,c*R0,s*R0),B=P(x,c*R1,s*R1);return{x1:A.x,y1:A.y,x2:B.x,y2:B.y,z:(A.z+B.z)/2,s:(A.s+B.s)/2}}
-  function target(){return Math.floor(LMAX*F(Math.min(t,ti)))}
-  function grow(instant){var n=target();while(layers.length+fly.length<n){var k=layers.length+fly.length;
-      if(instant||!pool.length){layers.push({k:k,b:1});continue}
-      var j=Math.floor(Math.random()*pool.length),m=pool.splice(j,1)[0];fly.push({k:k,x:m.fx||m.x,y:m.fy||m.y,a:m.a,t0:performance.now()})}}
-  function inhibit(){if(ti<=1||t>=1)return;ti=t;bInh.disabled=true;var ends=[0,1].map(function(e){return e});caps=[{e:1,t0:performance.now()},{e:-1,t0:performance.now()}];setStage()}
-  function setStage(){var f=F(Math.min(t,ti)),txt;if(ti<=1)txt='Inhibitor bound: growth halted at '+Math.round(f*100)+'%';else if(f<.04)txt='Lag phase: free monomers';else if(f<.35)txt='Nucleation';else if(f<.95)txt='Elongation';else txt='Mature fibril';
-    if(txt!==stageTxt){stageTxt=txt;out.textContent=txt}if(t>=1)bInh.disabled=true}
-  function endX(e){var n=layers.length,m=0;for(var i=0;i<n;i++){var o=order(layers[i].k);if(e>0?o>m:o<m)m=o}return(m+e*1.6)*SP}
-  function draw(now){ctx.clearRect(0,0,W,H);ctx.globalAlpha=small?.5:1;ctx.lineCap='round';var tt=reduce?0:now;
-    // free monomers
-    var left=1-F(Math.min(t,ti));
+    LMAX=Math.floor((small?W*.92:Math.min(W*.4,560))/SP)}
+  function mono(edge){var m={x:Math.random()*W,y:Math.random()*H,a:Math.random()*TAU,ph:Math.random()*TAU,f:.5+Math.random(),amp:12+Math.random()*30,sp:(Math.random()-.5)*.8,l:6+Math.random()*4};if(edge){if(Math.random()<.5)m.x=Math.random()<.5?-10:W+10;else m.y=Math.random()<.5?-10:H+10}return m}
+  function P(x,y,z){var cyw=Math.cos(yaw),syw=Math.sin(yaw),X=x*cyw+z*syw,Z=-x*syw+z*cyw,s=FOC/(FOC+Z),u=X*s,v=y*s,ct=Math.cos(TH),st=Math.sin(TH);return{x:cx+u*ct-v*st,y:cy0+u*st+v*ct,z:Z,s:s}}
+  function seg(o,p){var x=o*SP,a=x*.045+rot+p*Math.PI,c=Math.cos(a),s=Math.sin(a),A=P(x,c*R0,s*R0),B=P(x,c*R1,s*R1);return{x1:A.x,y1:A.y,x2:B.x,y2:B.y,z:(A.z+B.z)/2,s:(A.s+B.s)/2}}
+  function endPt(e){return P((e*n[e]+e*1.6)*SP,0,0)}
+  function total(){return 1+n['1']+n['-1']}
+  function mass(){return Math.min(1,total()/LMAX)}
+  function build(full){layers=[{o:0,b:1}];fly=[];gone=[];n={'1':0,'-1':0};acc={'1':0,'-1':0};cap={'1':null,'-1':null};
+    if(full){while(total()<LMAX){var e=total()%2?1:-1;n[e]++;layers.push({o:e*n[e],b:1})}}}
+  function addLayer(e,instant){if(total()>=LMAX)return false;n[e]++;var o=e*n[e];
+    if(instant||reduce){layers.push({o:o,b:1});return true}
+    var j=Math.floor(Math.random()*pool.length),m=pool[j];pool[j]=mono(true);fly.push({o:o,x:m.fx||m.x,y:m.fy||m.y,a:m.a,t0:performance.now()});return true}
+  function ref(u){var t=u*GAME;return Math.min(1,(1+2*(t+.8*t*t/GAME))/LMAX)}
+  function drawRef(){var d='';for(var i=0;i<=60;i++){var u=i/60;d+=(i?'L':'M')+(X0+(X1-X0)*u).toFixed(1)+' '+(Y0+(Y1-Y0)*ref(u)).toFixed(1)}gRef.setAttribute('d',d)}
+  function drawTrace(){if(!trace.length){gNow.setAttribute('d','');gDot.setAttribute('cx',X0);gDot.setAttribute('cy',Y0);return}
+    var d='';for(var i=0;i<trace.length;i++)d+=(i?'L':'M')+(X0+(X1-X0)*trace[i][0]).toFixed(1)+' '+(Y0+(Y1-Y0)*trace[i][1]).toFixed(1);gNow.setAttribute('d',d);var q=trace[trace.length-1];gDot.setAttribute('cx',X0+(X1-X0)*q[0]);gDot.setAttribute('cy',Y0+(Y1-Y0)*q[1])}
+  function say(t){if(t!==lastTxt){lastTxt=t;out.textContent=t}}
+  function best(v){var b=null;try{b=parseFloat(localStorage.getItem('fibrilBest'))}catch(e){}if(v!=null&&(isNaN(b)||b===null||v<b)){try{localStorage.setItem('fibrilBest',v)}catch(e){}return v}return isNaN(b)?null:b}
+  function start(){mode='play';T=0;used=0;build(false);trace=[[0,mass()]];bPlay.hidden=true;bL.hidden=bR.hidden=false;hero.classList.add('playing');bL.focus({preventScroll:true})}
+  function finish(matured){mode='over';var m=Math.round(mass()*100),b=best(m);bPlay.hidden=false;bPlay.textContent='Play again';bL.hidden=bR.hidden=true;hero.classList.remove('playing');
+    say(matured?'The fibril matured at '+T.toFixed(0)+' s. Keep its ends capped and try again.':'Final fibril mass '+m+'% after 30 s with '+used+' inhibitors (control: 100%).'+(b!=null?' Best: '+Math.round(b)+'%.':''));bPlay.focus({preventScroll:true})}
+  function doCap(e){if(mode!=='play'||cap[e])return;var p=endPt(e);cap[e]={t0:T,dur:Math.max(2.5,6-3*T/GAME),a:performance.now(),sx:p.x+e*90,sy:p.y-140};used++}
+  function update(dt){
+    if(mode==='demo'&&total()<LMAX){acc['1']+=dt*7;while(acc['1']>=1){acc['1']--;addLayer(total()%2?1:-1)}}
+    if(mode!=='play')return;
+    T+=dt;var rate=1+1.6*T/GAME;
+    [1,-1].forEach(function(e){var c=cap[e];if(c&&T-c.t0>c.dur){var p=endPt(e);gone.push({x:p.x,y:p.y,e:e,a:performance.now()});cap[e]=null}
+      if(!cap[e]){acc[e]+=rate*dt;while(acc[e]>=1){acc[e]--;if(!addLayer(e)){finish(true);return}}}});
+    if(mode!=='play')return;
+    if(T-trace[trace.length-1][0]*GAME>.15)trace.push([T/GAME,mass()]);
+    say(Math.max(0,Math.ceil(GAME-T))+' s left · fibril mass '+Math.round(mass()*100)+'% · '+used+' inhibitors');
+    if(T>=GAME){trace.push([1,mass()]);finish(false)}}
+  function hexa(x,y,r,a,fill,alpha){ctx.beginPath();for(var k=0;k<6;k++){var an=k*Math.PI/3+a;ctx[k?'lineTo':'moveTo'](x+Math.cos(an)*r,y+Math.sin(an)*r)}ctx.closePath();ctx.fillStyle=rgba(fill,alpha);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=rgba(C.p,alpha);ctx.stroke()}
+  function draw(now){ctx.clearRect(0,0,W,H);ctx.lineCap='round';ctx.globalAlpha=small&&mode!=='play'?.5:1;var tt=reduce?0:now;
     for(var i=0;i<pool.length;i++){var m=pool[i],fx=m.x+Math.sin(tt*.0004*m.f+m.ph)*m.amp,fy=m.y+Math.cos(tt*.00033*m.f+m.ph)*m.amp,a=m.a+tt*.0003*m.sp;m.fx=fx;m.fy=fy;
-      var hx=Math.cos(a)*m.l/2,hy=Math.sin(a)*m.l/2;ctx.strokeStyle=rgba(C.s,.45);ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(fx-hx,fy-hy);ctx.lineTo(fx+hx,fy+hy);ctx.stroke()}
-    // fibril segments, depth sorted
-    var S=[];for(var i=0;i<layers.length;i++){var L=layers[i];if(L.b<1)L.b=Math.min(1,L.b+.08);for(var p=0;p<2;p++){var g=seg(L.k,p);g.b=L.b;S.push(g)}}
+      ctx.strokeStyle=rgba(C.s,.42);ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(fx-Math.cos(a)*m.l/2,fy-Math.sin(a)*m.l/2);ctx.lineTo(fx+Math.cos(a)*m.l/2,fy+Math.sin(a)*m.l/2);ctx.stroke()}
+    var S=[];for(var i=0;i<layers.length;i++){var L=layers[i];if(L.b<1)L.b=Math.min(1,L.b+.08);for(var p=0;p<2;p++){var g=seg(L.o,p);g.b=L.b;S.push(g)}}
     S.sort(function(a,b){return b.z-a.z});
     for(var i=0;i<S.length;i++){var g=S[i],d=Math.max(0,Math.min(1,(R1-g.z)/(2*R1))),col=mix(C.s,C.c,.35+.65*d);
       ctx.strokeStyle=rgba(mix(col,C.p,(1-d)*.35),(.35+.6*d)*g.b);ctx.lineWidth=(small?2.4:3.4)*g.s;ctx.beginPath();ctx.moveTo(g.x1,g.y1);ctx.lineTo(g.x2,g.y2);ctx.stroke()}
-    // docking flights
-    for(var i=fly.length-1;i>=0;i--){var f=fly[i],q=Math.min(1,(now-f.t0)/(reduce?1:750)),e=q*q*(3-2*q),g=seg(f.k,0),tx=(g.x1+g.x2)/2,ty=(g.y1+g.y2)/2,x=f.x+(tx-f.x)*e,y=f.y+(ty-f.y)*e,ta=Math.atan2(g.y2-g.y1,g.x2-g.x1),a=f.a+(((ta-f.a+Math.PI)%TAU+TAU)%TAU-Math.PI)*e,l=7+12*e;
-      ctx.strokeStyle=rgba(mix(C.s,C.c,e),.75);ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-Math.cos(a)*l/2,y-Math.sin(a)*l/2);ctx.lineTo(x+Math.cos(a)*l/2,y+Math.sin(a)*l/2);ctx.stroke();
-      if(q>=1){fly.splice(i,1);layers.push({k:f.k,b:.4})}}
-    // inhibitor caps: small hexagons that fly in and dock on each end
-    for(var i=0;i<caps.length;i++){var c=caps[i],q=Math.min(1,(now-c.t0)/(reduce?1:900)),e=1-Math.pow(1-q,3),pt=P(endX(c.e),0,0),sx=pt.x+c.e*120,sy=pt.y-160,x=sx+(pt.x-sx)*e,y=sy+(pt.y-sy)*e,r=(small?8:10)+(1-e)*6;
-      ctx.beginPath();for(var k=0;k<6;k++){var an=k*Math.PI/3+rot;ctx[k?'lineTo':'moveTo'](x+Math.cos(an)*r,y+Math.sin(an)*r)}ctx.closePath();ctx.fillStyle=rgba(C.c,.9);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=rgba(C.p,1);ctx.stroke();
-      if(q>=1){ctx.beginPath();ctx.arc(x,y,r+6+3*Math.sin(now*.004),0,TAU);ctx.strokeStyle=rgba(C.c,.35);ctx.lineWidth=1.5;ctx.stroke()}}
-  }
-  function frame(now){var dt=Math.min(64,now-last);last=now;
-    if(t<1){t=Math.min(1,t+dt/DUR)}
-    rot+=dt*.00035;yaw+=(yawT-yaw)*.05;grow(false);setStage();window.__tht(t,ti);
-    if(visible)draw(now);requestAnimationFrame(frame)}
-  hero.addEventListener('pointermove',function(ev){var b=hero.getBoundingClientRect();yawT=((ev.clientX-b.left)/b.width-.5)*.9});
+    for(var i=fly.length-1;i>=0;i--){var f=fly[i],q=Math.min(1,(now-f.t0)/600),e=q*q*(3-2*q),g=seg(f.o,0),tx=(g.x1+g.x2)/2,ty=(g.y1+g.y2)/2,x=f.x+(tx-f.x)*e,y=f.y+(ty-f.y)*e,ta=Math.atan2(g.y2-g.y1,g.x2-g.x1),a=f.a+(((ta-f.a+Math.PI)%TAU+TAU)%TAU-Math.PI)*e,l=7+12*e;
+      ctx.strokeStyle=rgba(mix(C.s,C.c,e),.8);ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-Math.cos(a)*l/2,y-Math.sin(a)*l/2);ctx.lineTo(x+Math.cos(a)*l/2,y+Math.sin(a)*l/2);ctx.stroke();
+      if(q>=1){fly.splice(i,1);layers.push({o:f.o,b:.4})}}
+    if(mode==='play'){[1,-1].forEach(function(e){var p=endPt(e),c=cap[e],r=small?11:13;
+      if(!c){var pu=.5+.5*Math.sin(now*.008);ctx.beginPath();ctx.arc(p.x,p.y,20+8*pu,0,TAU);ctx.strokeStyle=rgba(C.c,.35+.4*pu);ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,5,0,TAU);ctx.fillStyle=rgba(C.c,.9);ctx.fill()}
+      else{var q=Math.min(1,(now-c.a)/(reduce?1:280)),k=1-Math.pow(1-q,3),x=c.sx+(p.x-c.sx)*k,y=c.sy+(p.y-c.sy)*k,left=Math.max(0,1-(T-c.t0)/c.dur);
+        hexa(x,y,r,rot*2,C.c,1);ctx.beginPath();ctx.arc(x,y,r+7,-Math.PI/2,-Math.PI/2+TAU*left);ctx.strokeStyle=rgba(C.c,.8);ctx.lineWidth=3;ctx.stroke()}})}
+    for(var i=gone.length-1;i>=0;i--){var g=gone[i],q=(now-g.a)/700;if(q>=1){gone.splice(i,1);continue}hexa(g.x+g.e*50*q,g.y-60*q,small?11:13,q*3,C.s,1-q)}
+    ctx.globalAlpha=1}
+  function frame(now){var dt=Math.min(64,now-last)/1000;last=now;if(!reduce)rot+=dt*.35;yaw+=(yawT-yaw)*.05;update(dt);drawTrace();if(visible)draw(now);requestAnimationFrame(frame)}
+  hero.addEventListener('pointermove',function(ev){var b=hero.getBoundingClientRect();yawT=((ev.clientX-b.left)/b.width-.5)*.6});
   hero.addEventListener('pointerleave',function(){yawT=0});
-  bInh.addEventListener('click',function(){inhibit();if(reduce)draw(performance.now())});
-  bRst.addEventListener('click',function(){reset();if(reduce){setStage();window.__tht(t,ti);draw(performance.now())}});
-  new MutationObserver(function(){theme();if(reduce)draw(performance.now())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  hero.addEventListener('pointerdown',function(ev){if(mode!=='play'||ev.target.closest('button,a,input'))return;var b=hero.getBoundingClientRect(),x=ev.clientX-b.left,y=ev.clientY-b.top,R=small?70:80,best=null,bd=R;
+    [1,-1].forEach(function(e){var p=endPt(e),d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=e}});if(best!==null){doCap(best);ev.preventDefault()}});
+  addEventListener('keydown',function(ev){if(mode!=='play')return;if(ev.key==='ArrowLeft'){doCap(-1);ev.preventDefault()}if(ev.key==='ArrowRight'){doCap(1);ev.preventDefault()}});
+  bPlay.addEventListener('click',start);bL.addEventListener('click',function(){doCap(-1)});bR.addEventListener('click',function(){doCap(1)});
+  new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if('IntersectionObserver' in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting}).observe(hero);
-  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){size();var n=layers.length;reset();t=Math.min(t,1);if(n){t=1;ti=2}grow(true);if(reduce)draw(0)},150)});
-  theme();size();reset();
-  if(reduce){rot=.6;grow(true);setStage();window.__tht(1,2);draw(0)}else requestAnimationFrame(frame);
+  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){size();drawRef();if(mode!=='play')build(true)},150)});
+  theme();size();drawRef();for(var i=0;i<(small?110:180);i++)pool.push(mono(false));build(reduce);
+  var b0=best(null);if(b0!=null)say('Can you stop a fibril from growing? Your best: '+Math.round(b0)+'%.');
+  requestAnimationFrame(frame);
   document.querySelectorAll('button[data-copy]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var v=btn.getAttribute('data-copy');
