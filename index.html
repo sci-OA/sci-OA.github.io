@@ -458,5 +458,27 @@ main>section{border-bottom:1px solid var(--rule)}
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
+<script>
+(function(){
+  if(!window.fetch)return;
+  fetch('data.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    var M=d.metrics,box=document.querySelector('.metrics');
+    if(M&&box){var b=box.querySelectorAll('b');b[0].textContent=M.citations;b[1].textContent=M.h_index;b[2].textContent=M.i10_index;
+      var dt=new Date(M.updated+'-01T00:00:00'),lab=isNaN(dt)?M.updated:dt.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+      box.querySelector('p').innerHTML='<a href="https://scholar.google.com/citations?user=TOsnYw8AAAAJ&amp;hl=en">'+esc(M.source)+'</a>, '+esc(lab);
+      box.setAttribute('aria-label',M.source+' metrics, '+lab)}
+    var P=(d.publications||[]).filter(function(p){return(d.exclude||[]).indexOf(p.doi)<0});
+    if(!P.length)return;
+    var old=document.querySelectorAll('#publications .yr'),anchor=document.getElementById('none');if(!anchor)return;
+    var years={},order=[];P.forEach(function(p){if(!years[p.year]){years[p.year]=[];order.push(p.year)}years[p.year].push(p)});
+    order.sort(function(a,b){return b-a});
+    var html=order.map(function(y){return'<section class="yr" aria-labelledby="y'+y+'"><h3 id="y'+y+'">'+y+'</h3><ol>'+years[y].map(function(p){
+      return'<li class="pub"><a class="t" href="https://doi.org/'+esc(p.doi)+'">'+esc(p.title)+'</a><p class="au">'+esc(p.authors).replace(/\b(Ahmad O)\b/,'<b>$1</b>')+'</p><p class="ve">'+esc(p.venue)+'</p></li>'}).join('')+'</ol></section>'}).join('');
+    old.forEach(function(n){n.remove()});anchor.insertAdjacentHTML('afterend',html);
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
