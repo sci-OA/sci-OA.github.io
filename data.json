@@ -10,17 +10,17 @@
  "publications": [
   {
    "year": 2026,
-   "doi": "10.5603/pjnns.108158",
-   "title": "Association of mercury exposure with neurodegenerative diseases: a reality or a misconception?",
-   "authors": "Bagheri S, Saboury AA, Ahmad O, Khan RH, Ryszkiel I, Stanek A",
-   "venue": "Neurologia i Neurochirurgia Polska (review)"
-  },
-  {
-   "year": 2026,
    "doi": "10.1093/bioinformatics/btag745",
    "title": "VAEBAC: a representation-learning framework for proteome-scale prediction of amyloidogenic proteins and functional stratification of nucleic-acid-binding proteins",
    "authors": "Ashraf MU, Ahmad O, Khan RH",
    "venue": "Bioinformatics, Oxford University Press"
+  },
+  {
+   "year": 2026,
+   "doi": "10.5603/pjnns.108158",
+   "title": "Association of mercury exposure with neurodegenerative diseases: a reality or a misconception?",
+   "authors": "Bagheri S, Saboury AA, Ahmad O, Khan RH, Ryszkiel I, Stanek A",
+   "venue": "Neurologia i Neurochirurgia Polska (review)"
   },
   {
    "year": 2025,

@@ -68,7 +68,8 @@ def main():
     d = json.loads(DATA.read_text())
     m = scholar_metrics()
     if m:
-        d["metrics"].update(m, source="Google Scholar", updated=datetime.date.today().strftime("%Y-%m"))
+        today = datetime.date.today()
+        d["metrics"].update(m, source="Google Scholar", updated=today.strftime("%Y-%m"), scholar_ok=today.isoformat())
     try:
         known = {p["doi"] for p in d["publications"]} | {x.lower() for x in d.get("exclude", [])}
         for w in openalex_works():
@@ -79,7 +80,7 @@ def main():
                 print("added", p["doi"])
     except Exception as e:
         print("OpenAlex unavailable:", e, file=sys.stderr)
-    d["publications"].sort(key=lambda p: (-p["year"], p["title"].lower()))
+    d["publications"].sort(key=lambda p: -p["year"])  # stable: keeps hand-curated order within a year
     DATA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
 
 
