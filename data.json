@@ -10,17 +10,17 @@
  "publications": [
   {
    "year": 2026,
-   "doi": "10.1093/bioinformatics/btag745",
-   "title": "VAEBAC: a representation-learning framework for proteome-scale prediction of amyloidogenic proteins and functional stratification of nucleic-acid-binding proteins",
-   "authors": "Ashraf MU, Ahmad O, Khan RH",
-   "venue": "Bioinformatics, Oxford University Press"
-  },
-  {
-   "year": 2026,
    "doi": "10.5603/pjnns.108158",
    "title": "Association of mercury exposure with neurodegenerative diseases: a reality or a misconception?",
    "authors": "Bagheri S, Saboury AA, Ahmad O, Khan RH, Ryszkiel I, Stanek A",
    "venue": "Neurologia i Neurochirurgia Polska (review)"
+  },
+  {
+   "year": 2026,
+   "doi": "10.1093/bioinformatics/btag745",
+   "title": "VAEBAC: a representation-learning framework for proteome-scale prediction of amyloidogenic proteins and functional stratification of nucleic-acid-binding proteins",
+   "authors": "Ashraf MU, Ahmad O, Khan RH",
+   "venue": "Bioinformatics, Oxford University Press"
   },
   {
    "year": 2025,
@@ -31,24 +31,24 @@
   },
   {
    "year": 2025,
-   "doi": "10.1142/s2737416525500395",
-   "title": "Levofloxacin-induced insulin aggregation: biophysical and computational insights",
-   "authors": "Nabi F, Ahmad O, Varshney K, Ajmal MR, Almutairi FM, Mir R, Javid J, Bedaiwi RI, Alharbi ZM, Husain E, Alshammari SE, Khan RH",
-   "venue": "Journal of Computational Biophysics and Chemistry"
-  },
-  {
-   "year": 2025,
    "doi": "10.1016/j.abb.2025.110392",
    "title": "Hippuric acid, a uremic toxin, binds to aggregation prone region of human lysozyme",
    "authors": "Zaidi N, Akhter N, Ashraf MU, Ahmad O, Hassan MN, Khursheed M, Khan RH",
    "venue": "Archives of Biochemistry and Biophysics"
   },
   {
+   "year": 2025,
+   "doi": "10.1142/s2737416525500395",
+   "title": "Levofloxacin-induced insulin aggregation: biophysical and computational insights",
+   "authors": "Nabi F, Ahmad O, Varshney K, Ajmal MR, Almutairi FM, Mir R, Javid J, Bedaiwi RI, Alharbi ZM, Husain E, Alshammari SE, Khan RH",
+   "venue": "Journal of Computational Biophysics and Chemistry"
+  },
+  {
    "year": 2024,
-   "doi": "10.1080/07391102.2024.2435641",
-   "title": "Small molecule inhibits BACE1 activity by a dual mechanism confirmed by simulations-based study",
-   "authors": "Nabi F, Ahmad O, Fatima A, Ahmad A, Sharma J, Khan RH",
-   "venue": "Journal of Biomolecular Structure and Dynamics"
+   "doi": "10.1021/acs.jpcb.3c02613",
+   "title": "Furosemide derails human lysozyme fibrillation by interacting with aggregation hot spots: a biophysical comprehension",
+   "authors": "Zaidi N, Ahmad O, Khursheed M, Nabi F, Uversky VN, Khan RH",
+   "venue": "The Journal of Physical Chemistry B 128(18): 4283–4300"
   },
   {
    "year": 2024,
@@ -66,10 +66,17 @@
   },
   {
    "year": 2024,
-   "doi": "10.1021/acs.jpcb.3c02613",
-   "title": "Furosemide derails human lysozyme fibrillation by interacting with aggregation hot spots: a biophysical comprehension",
-   "authors": "Zaidi N, Ahmad O, Khursheed M, Nabi F, Uversky VN, Khan RH",
-   "venue": "The Journal of Physical Chemistry B 128(18): 4283–4300"
+   "doi": "10.1080/07391102.2024.2435641",
+   "title": "Small molecule inhibits BACE1 activity by a dual mechanism confirmed by simulations-based study",
+   "authors": "Nabi F, Ahmad O, Fatima A, Ahmad A, Sharma J, Khan RH",
+   "venue": "Journal of Biomolecular Structure and Dynamics"
+  },
+  {
+   "year": 2022,
+   "doi": "10.1186/s12886-022-02703-5",
+   "title": "A novel compound heterozygous BEST1 gene mutation in two siblings causing autosomal recessive bestrophinopathy",
+   "authors": "Haque OI, Chandrasekaran A, Nabi F, Ahmad O, Marques JP, Ahmad T",
+   "venue": "BMC Ophthalmology"
   },
   {
    "year": 2022,
@@ -84,13 +91,6 @@
    "title": "OsbZIP47 is an integrator for meristem regulators during rice plant growth and development",
    "authors": "Prakash S, Rai R, Zamzam MM, Ahmad O, Peesapati R, Vijayraghavan U",
    "venue": "Frontiers in Plant Science 13"
-  },
-  {
-   "year": 2022,
-   "doi": "10.1186/s12886-022-02703-5",
-   "title": "A novel compound heterozygous BEST1 gene mutation in two siblings causing autosomal recessive bestrophinopathy",
-   "authors": "Haque OI, Chandrasekaran A, Nabi F, Ahmad O, Marques JP, Ahmad T",
-   "venue": "BMC Ophthalmology"
   }
  ]
 }
